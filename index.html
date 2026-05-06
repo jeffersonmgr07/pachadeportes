@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pachacámac Deportes | Plataforma deportiva municipal</title>
+  <meta name="description" content="Portal deportivo de la Municipalidad de Pachacámac con noticias, campeonatos, inscripciones, tablas, fixtures y alquiler de campos deportivos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-depth="root">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-shell">
+          <div class="hero-content">
+            <div class="eyebrow">Deporte, comunidad y vida sana en Pachacámac</div>
+            <h1>Vive el deporte municipal desde una sola plataforma</h1>
+            <p>
+              Consulta noticias, inscríbete a campeonatos, revisa tablas de posiciones, mira fixtures y reserva campos deportivos
+              de lunes a domingo entre las 8:00 a.m. y 11:00 p.m.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="campeonatos.html">Ver campeonatos</a>
+              <a class="btn btn-secondary" href="alquiler-campos.html">Alquilar campo</a>
+            </div>
+          </div>
+
+          <form class="search-bar" id="sportsSearchForm">
+            <div class="search-grid">
+              <div class="field">
+                <div class="field-icon">📅</div>
+                <div class="field-content">
+                  <label for="fecha">Fecha</label>
+                  <input id="fecha" type="date">
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-icon">⚽</div>
+                <div class="field-content">
+                  <label for="deporte">Deporte</label>
+                  <select id="deporte">
+                    <option value="">Todos los deportes</option>
+                    <option>Fútbol</option>
+                    <option>Vóley</option>
+                    <option>Básquet</option>
+                    <option>Atletismo</option>
+                    <option>Ajedrez</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-icon">🏷️</div>
+                <div class="field-content">
+                  <label for="categoria">Categoría</label>
+                  <select id="categoria">
+                    <option>Noticias</option>
+                    <option>Campeonatos</option>
+                    <option>Inscripciones</option>
+                    <option>Alquiler de campos</option>
+                    <option>Programas deportivos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-icon">🎯</div>
+                <div class="field-content">
+                  <label for="accion">Acción</label>
+                  <select id="accion">
+                    <option>Buscar información</option>
+                    <option>Inscribir equipo</option>
+                    <option>Ver fixture</option>
+                    <option>Reservar campo</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn btn-primary search-btn" type="submit">Buscar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="noticias">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Blog deportivo municipal</span>
+            <h2>Noticias deportivas</h2>
+            <p>
+              Un feed tipo blog para comunicar resultados, convocatorias, entrevistas, actividades por barrios y novedades de la gestión deportiva.
+            </p>
+          </div>
+          <div class="chips">
+            <div class="chip">Resultados</div>
+            <div class="chip">Convocatorias</div>
+            <div class="chip">Escuelas deportivas</div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="tour-card">
+            <div class="card-image">📰</div>
+            <div class="card-body">
+              <span class="badge">Última noticia</span>
+              <h3 class="card-title sm">Apertura de la Copa Verano Pachacámac</h3>
+              <p class="card-text">La municipalidad abre inscripciones para equipos de fútbol 7 con fixture digital, tabla de posiciones y control de fechas.</p>
+              <div class="mini-meta"><span>📅 15 junio 2026</span><span>⚽ Fútbol 7</span></div>
+              <div class="meta-row" style="margin-top: 18px;"><a class="btn btn-primary" href="campeonatos.html">Ver detalles</a></div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="card-image">🏐</div>
+            <div class="card-body">
+              <span class="badge">Convocatoria</span>
+              <h3 class="card-title sm">Liga municipal de vóley femenino</h3>
+              <p class="card-text">Se prepara una liga para clubes, colegios y organizaciones vecinales con categorías juvenil y libre.</p>
+              <div class="mini-meta"><span>📅 Julio 2026</span><span>🏐 Vóley</span></div>
+              <div class="meta-row" style="margin-top: 18px;"><a class="btn btn-primary" href="campeonatos.html#inscripcion">Inscribirse</a></div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="card-image">🏟️</div>
+            <div class="card-body">
+              <span class="badge">Servicios</span>
+              <h3 class="card-title sm">Alquiler de campos por horas</h3>
+              <p class="card-text">Los vecinos pueden solicitar horarios disponibles, generar voucher y esperar validación manual del administrador.</p>
+              <div class="mini-meta"><span>⏰ 8:00 a.m. - 11:00 p.m.</span><span>📍 6 campos</span></div>
+              <div class="meta-row" style="margin-top: 18px;"><a class="btn btn-primary" href="alquiler-campos.html">Reservar</a></div>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="card-image">🥇</div>
+            <div class="card-body">
+              <span class="badge">Historias</span>
+              <h3 class="card-title sm">Deportistas destacados del distrito</h3>
+              <p class="card-text">Espacio para reconocer a atletas, entrenadores, equipos campeones y líderes deportivos de Pachacámac.</p>
+              <div class="mini-meta"><span>⭐ Comunidad</span><span>🏅 Reconocimientos</span></div>
+              <div class="meta-row" style="margin-top: 18px;"><a class="btn btn-primary" href="#programas">Ver programas</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-wrap" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Plataforma integral</span>
+            <h2>Servicios deportivos en una sola web</h2>
+            <p>
+              La sección deportiva puede centralizar toda la operación: difusión, registro, control de pagos, programación de partidos y disponibilidad de infraestructura.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🏆</div>
+            <h3>Campeonatos</h3>
+            <p>Listado de torneos por deporte, categoría, costo, cupos, fechas, bases y reglamento descargable.</p>
+            <a class="service-link" href="campeonatos.html">Explorar campeonatos →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📝</div>
+            <h3>Inscripciones</h3>
+            <p>Formulario para equipos, delegados, jugadores, contacto, documentos y estado de validación.</p>
+            <a class="service-link" href="campeonatos.html#inscripcion">Inscribir equipo →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Tablas y fixtures</h3>
+            <p>Resultados, puntos, goles, fechas, horarios y campos por jornada para cada campeonato.</p>
+            <a class="service-link" href="campeonatos.html#tablas">Ver tabla →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🏟️</div>
+            <h3>Alquiler de campos</h3>
+            <p>Reserva por fecha, campo y horas; voucher de pago y validación manual desde panel administrativo.</p>
+            <a class="service-link" href="alquiler-campos.html">Reservar campo →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">👨‍🏫</div>
+            <h3>Escuelas deportivas</h3>
+            <p>Programas de formación por edades: fútbol, vóley, básquet, atletismo, ajedrez y talleres de verano.</p>
+            <a class="service-link" href="#programas">Ver escuelas →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">❤️</div>
+            <h3>Deporte y salud</h3>
+            <p>Campañas de actividad física, caminatas, baile, adulto mayor y eventos de vida saludable.</p>
+            <a class="service-link" href="#programas">Ver actividades →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📣</div>
+            <h3>Comunicados</h3>
+            <p>Noticias oficiales, cambios de horario, sanciones, resultados y comunicados para delegados.</p>
+            <a class="service-link" href="#noticias">Leer noticias →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🤝</div>
+            <h3>Clubes y academias</h3>
+            <p>Directorio de clubes, academias y organizaciones deportivas registradas en el distrito.</p>
+            <a class="service-link" href="#contacto">Registrar club →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container">
+        <div class="experience">
+          <div class="experience-panel">
+            <span class="badge badge-light">Diseño inspirado en Pachacámac Turístico</span>
+            <h3>Mis­ma estructura visual, nuevo enfoque deportivo</h3>
+            <p>
+              Se mantiene el look premium, las tarjetas, el hero con buscador, el footer institucional y los modales; pero se cambia el contenido hacia campeonatos, reservas, tablas y comunidad deportiva.
+            </p>
+            <div class="stats">
+              <div class="stat"><strong>6</strong><span>Campos deportivos</span></div>
+              <div class="stat"><strong>08-23</strong><span>Horario de alquiler</span></div>
+              <div class="stat"><strong>100%</strong><span>Responsive</span></div>
+            </div>
+          </div>
+          <div class="experience-visual">🏟️</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Agenda viva</span>
+            <h2>Programas y actividades recomendadas</h2>
+            <p>
+              Además de campeonatos y alquileres, la plataforma puede ayudar a la municipalidad a promover deporte social, salud y participación vecinal.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Escuelas deportivas municipales</h3>
+            <p>Inscripción por edad, sede, cupos disponibles, horarios, entrenadores y ficha médica básica.</p>
+            <a class="service-link" href="#contacto">Solicitar información →</a>
+          </article>
+
+          <article class="info-card">
+            <h3>Ranking de deportistas</h3>
+            <p>Perfiles destacados, logros, entrevistas y convocatorias para selecciones distritales.</p>
+            <a class="service-link" href="#noticias">Ver destacados →</a>
+          </article>
+
+          <article class="info-card">
+            <h3>Voluntariado deportivo</h3>
+            <p>Registro de árbitros, entrenadores voluntarios, apoyo logístico y promotores deportivos barriales.</p>
+            <a class="service-link" href="#contacto">Registrarse →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
