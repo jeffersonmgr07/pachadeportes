@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campeonatos | Pachacámac Deportes</title>
+  <meta name="description" content="Campeonatos deportivos municipales de Pachacámac con inscripciones, tablas de posiciones, fixtures y cronograma de fechas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-depth="root">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <section class="inner-page" id="campeonatos">
+      <div class="container">
+        <div class="page-head">
+          <span>Competencias municipales</span>
+          <h1>Campeonatos deportivos</h1>
+          <p>
+            Cada campeonato puede tener ficha, inscripción, costo, cupos, reglamento, tabla de posiciones, fixture y cronograma de fechas.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="campeonatosGrid"></div>
+      </div>
+    </section>
+
+    <section class="services-wrap" id="inscripcion">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Formulario de inscripción</span>
+            <h2>Inscribir equipo a campeonato</h2>
+            <p>
+              Este formulario queda listo para conectarse a una base de datos. Por ahora guarda un registro demo en el navegador y muestra un código de inscripción.
+            </p>
+          </div>
+          <div class="chips">
+            <div class="chip">Datos del delegado</div>
+            <div class="chip">Lista inicial</div>
+            <div class="chip">Validación administrativa</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <form id="championshipForm">
+            <div class="form-grid">
+              <div class="form-field form-field-full">
+                <label for="championshipSelect">Campeonato</label>
+                <select id="championshipSelect" name="campeonato" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="equipo">Nombre del equipo</label>
+                <input id="equipo" name="equipo" type="text" placeholder="Ej. Los Huertos FC" required>
+              </div>
+
+              <div class="form-field">
+                <label for="delegado">Delegado responsable</label>
+                <input id="delegado" name="delegado" type="text" placeholder="Nombre completo" required>
+              </div>
+
+              <div class="form-field">
+                <label for="telefono">WhatsApp / teléfono</label>
+                <input id="telefono" name="telefono" type="tel" placeholder="+51 999 999 999" required>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" placeholder="correo@equipo.com" required>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="jugadores">Lista inicial de jugadores</label>
+                <textarea id="jugadores" name="jugadores" rows="5" placeholder="Escribe nombres, DNI y edad de cada jugador. Luego se puede convertir en carga de Excel/PDF." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+              <button class="btn btn-primary" type="submit">Enviar inscripción</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Resultados en vivo</span>
+            <h2>Tabla de posiciones</h2>
+            <p>
+              Ejemplo de tabla que luego puede alimentarse desde el panel del administrador después de registrar resultados de cada fecha.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Tabla de posiciones">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Equipo</th>
+                <th>PJ</th>
+                <th>PG</th>
+                <th>PE</th>
+                <th>PP</th>
+                <th>GF</th>
+                <th>GC</th>
+                <th>PTS</th>
+              </tr>
+            </thead>
+            <tbody id="positionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-wrap" id="fixture">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Cronograma de fechas</span>
+            <h2>Fixture y programación</h2>
+            <p>
+              Cada partido puede mostrar fecha, hora, campo, árbitro asignado, estado del partido y resultado final.
+            </p>
+          </div>
+        </div>
+
+        <div class="fixture-list" id="fixtureList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <div class="modal-overlay" id="championshipModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalChampionshipTitle">
+      <button class="modal-close" type="button" aria-label="Cerrar" onclick="closeModal('championshipModal')">×</button>
+      <div class="modal-content">
+        <span class="badge" id="modalChampionshipBadge">Estado</span>
+        <h2 id="modalChampionshipTitle">Campeonato</h2>
+        <p class="modal-description" id="modalChampionshipDescription"></p>
+
+        <div class="modal-info-grid">
+          <div class="modal-info-card"><h4>Deporte</h4><p id="modalChampionshipSport"></p></div>
+          <div class="modal-info-card"><h4>Categoría</h4><p id="modalChampionshipCategory"></p></div>
+          <div class="modal-info-card"><h4>Inicio</h4><p id="modalChampionshipDate"></p></div>
+          <div class="modal-info-card"><h4>Inscripción</h4><p id="modalChampionshipCost"></p></div>
+          <div class="modal-info-card"><h4>Cupos</h4><p id="modalChampionshipSlots"></p></div>
+          <div class="modal-info-card"><h4>Premios</h4><p id="modalChampionshipPrize"></p></div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="#tablas">Ver tabla</a>
+          <a class="btn btn-secondary" href="#fixture">Ver fixture</a>
+          <a class="btn btn-primary" id="modalChampionshipRegister" href="#inscripcion">Inscribirme</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
