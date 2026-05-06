@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alquiler de campos | Pachacámac Deportes</title>
+  <meta name="description" content="Reserva campos deportivos municipales de Pachacámac por horas, genera voucher y permite validación manual del administrador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-depth="root">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <section class="inner-page" id="alquiler">
+      <div class="container">
+        <div class="page-head">
+          <span>Reservas municipales</span>
+          <h1>Alquiler de campos deportivos</h1>
+          <p>
+            Los seis campos se alquilan de lunes a domingo de 8:00 a.m. a 11:00 p.m. El vecino genera un voucher y el administrador confirma la reserva cuando valida el pago.
+          </p>
+        </div>
+
+        <div class="reservation-layout">
+          <div class="panel-card">
+            <h2 class="card-title sm">Solicitar reserva</h2>
+            <p class="card-text">Selecciona campo, fecha y horario. Las reservas confirmadas no se pueden cruzar con nuevas solicitudes.</p>
+
+            <form id="reservationForm">
+              <div class="form-grid">
+                <div class="form-field form-field-full">
+                  <label for="campo">Campo deportivo</label>
+                  <select id="campo" name="campo" data-field-select required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="reservaFecha">Fecha</label>
+                  <input id="reservaFecha" name="fecha" type="date" data-today required>
+                </div>
+
+                <div class="form-field">
+                  <label for="inicio">Hora de inicio</label>
+                  <select id="inicio" name="inicio" data-hour-start required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="fin">Hora de fin</label>
+                  <select id="fin" name="fin" data-hour-end required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="responsable">Responsable</label>
+                  <input id="responsable" name="responsable" type="text" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="telefono">WhatsApp / teléfono</label>
+                  <input id="telefono" name="telefono" type="tel" placeholder="+51 999 999 999" required>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="email">Correo electrónico</label>
+                  <input id="email" name="email" type="email" placeholder="correo@dominio.com" required>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-secondary" type="reset">Limpiar</button>
+                <button class="btn btn-primary" type="submit">Generar voucher</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card availability-card">
+            <h2 class="card-title sm">Disponibilidad por fecha</h2>
+            <p class="card-text">Las reservas pendientes aparecen como pendientes. Solo las confirmadas bloquean oficialmente el horario.</p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="availabilityDate">Fecha</label>
+                <input id="availabilityDate" type="date" data-today>
+              </div>
+              <div class="form-field">
+                <label for="availabilityField">Campo</label>
+                <select id="availabilityField" data-field-select></select>
+              </div>
+            </div>
+
+            <div class="slot-list" id="availabilityList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-wrap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Campos disponibles</span>
+            <h2>Infraestructura deportiva</h2>
+            <p>
+              Cambia estos nombres por los nombres oficiales de tus seis campos. Dejé precios referenciales por hora para el prototipo.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">1</div><h3>Campo Deportivo 1</h3><p>Fútbol 7 · S/ 70 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">2</div><h3>Campo Deportivo 2</h3><p>Fútbol 7 · S/ 70 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">3</div><h3>Campo Deportivo 3</h3><p>Fútbol 6 · S/ 60 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">4</div><h3>Campo Deportivo 4</h3><p>Fútbol 6 · S/ 60 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">5</div><h3>Campo Deportivo 5</h3><p>Losa deportiva · S/ 45 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">6</div><h3>Campo Deportivo 6</h3><p>Losa multiuso · S/ 45 por hora · Horario 08:00 a 23:00.</p><a class="service-link" href="#alquiler">Reservar →</a></article>
+          <article class="service-card"><div class="service-icon">💳</div><h3>Pago manual</h3><p>El usuario adjunta o envía captura del pago con el código del voucher.</p><a class="service-link" href="#admin">Validar pagos →</a></article>
+          <article class="service-card"><div class="service-icon">🔌</div><h3>Pago online futuro</h3><p>La misma reserva puede conectarse luego a Mercado Pago/Yape para confirmación automática.</p><a class="service-link" href="#admin">Ver flujo →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <span>Panel administrativo demo</span>
+            <h2>Validación manual de pagos</h2>
+            <p>
+              En producción esto debe tener login, roles y base de datos. En esta demo local, el botón confirma la reserva y bloquea el horario.
+            </p>
+          </div>
+          <div class="chips">
+            <div class="chip">Pendiente</div>
+            <div class="chip">Confirmado</div>
+            <div class="chip">Sin cruces de horario</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="admin-list" id="adminBookings"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <div class="modal-overlay" id="voucherModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="voucherTitle">
+      <button class="modal-close" type="button" aria-label="Cerrar" onclick="closeModal('voucherModal')">×</button>
+      <div class="modal-content">
+        <h2 id="voucherTitle">Voucher generado</h2>
+        <div id="voucherBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
